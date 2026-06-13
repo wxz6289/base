@@ -24,6 +24,8 @@ dependencies {
     }*/
 //    !! 强制使用特定版本
 //    implementation("org.springframework", "spring-aop", "6.1.1!!")
+    implementation("redis.clients:jedis:7.2.0")
+    implementation("org.slf4j:slf4j-simple:2.0.9")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
