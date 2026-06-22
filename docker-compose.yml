@@ -1,0 +1,41 @@
+services:
+  mysql:
+    image: mysql:9.6.0
+    container_name: dianping-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: king
+      MYSQL_DATABASE: dianping
+      MYSQL_USER: king
+      MYSQL_PASSWORD: king123
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - dianping-mysql-data:/var/lib/mysql
+      - ./src/main/resources/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uking", "-pking123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:8.6.2-alpine
+    container_name: dianping-redis
+    restart: unless-stopped
+    command: redis-server --requirepass redis --appendonly yes
+    ports:
+      - "6380:6379"
+    volumes:
+      - dianping-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "redis", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dianping-mysql-data:
+  dianping-redis-data:
